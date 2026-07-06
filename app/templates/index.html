@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <title>Sheep Counter AI</title>
+
+  <link
+    rel="stylesheet"
+    href="/static/css/styles.css"
+  >
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">Computer Vision Service</p>
+        <h1>Sheep Counter AI</h1>
+      </div>
+
+      <a
+        class="header-link"
+        href="/docs"
+        target="_blank"
+      >
+        API Documentation
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Automatic object detection</p>
+        <h2>Count sheep in pasture images and videos</h2>
+
+        <p class="hero-description">
+          Upload an image or a short MP4 video. The YOLOv8 neural
+          network will detect sheep, draw bounding boxes and calculate
+          detection statistics.
+        </p>
+      </div>
+
+      <div class="model-badge">
+        <span>AI model</span>
+        <strong>YOLOv8n</strong>
+      </div>
+    </section>
+
+    <section class="upload-card">
+      <form id="uploadForm">
+        <label
+          id="dropZone"
+          class="drop-zone"
+          for="mediaInput"
+        >
+          <span class="drop-zone-icon">↑</span>
+
+          <strong>Select an image or video</strong>
+
+          <span>JPG, JPEG, PNG, WEBP or MP4</span>
+
+          <small>
+            Recommended maximum file size: 10 MB
+          </small>
+        </label>
+
+        <input
+          id="mediaInput"
+          name="media"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4"
+          hidden
+          required
+        >
+
+        <div
+          id="selectedFile"
+          class="selected-file hidden"
+        ></div>
+
+        <button
+          id="processButton"
+          class="primary-button"
+          type="submit"
+        >
+          Detect and count sheep
+        </button>
+      </form>
+
+      <div
+        id="processingStatus"
+        class="status-message hidden"
+      ></div>
+
+      <div
+        id="errorMessage"
+        class="error-message hidden"
+      ></div>
+    </section>
+
+    <section
+      id="resultSection"
+      class="result-section hidden"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Detection result</p>
+
+          <h2 id="resultHeading">
+            Processed media
+          </h2>
+        </div>
+      </div>
+
+      <div class="statistics-grid">
+        <article class="stat-card">
+          <span
+            id="countLabel"
+            class="stat-label"
+          >
+            Detected sheep
+          </span>
+
+          <strong
+            id="sheepCount"
+            class="stat-value"
+          >
+            —
+          </strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">
+            Average confidence
+          </span>
+
+          <strong
+            id="averageConfidence"
+            class="stat-value"
+          >
+            —
+          </strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">
+            Processing time
+          </span>
+
+          <strong
+            id="processingTime"
+            class="stat-value"
+          >
+            —
+          </strong>
+        </article>
+      </div>
+
+      <div class="result-image-wrapper">
+        <img
+          id="resultImage"
+          class="hidden"
+          alt="Processed sheep detection result"
+        >
+
+        <video
+          id="resultVideo"
+          class="hidden"
+          controls
+        >
+          Your browser does not support video playback.
+        </video>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SQLite storage</p>
+          <h2>Processing history</h2>
+        </div>
+
+        <div class="history-actions">
+          <a
+            class="secondary-button"
+            href="/api/history/export/excel"
+          >
+            Export to Excel
+          </a>
+
+          <button
+            id="refreshHistoryButton"
+            class="secondary-button"
+            type="button"
+          >
+            Refresh history
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Media type</th>
+              <th>File name</th>
+              <th>Sheep count</th>
+              <th>Confidence</th>
+              <th>Time</th>
+              <th>Created at</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="7">
+                Loading history...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Sheep Counter AI · FastAPI · YOLOv8n · OpenCV · SQLite
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

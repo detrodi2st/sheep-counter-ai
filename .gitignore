@@ -1,0 +1,28 @@
+# Python virtual environment and cache
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Downloaded neural-network weights
+*.pt
+
+# Local database
+data/*.db
+
+# Temporary uploaded and processed media
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+app/static/results/*
+!app/static/results/.gitkeep
+
+# Generated test videos
+samples/*.mp4
+*.avi
+
+# Environment and IDE files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
